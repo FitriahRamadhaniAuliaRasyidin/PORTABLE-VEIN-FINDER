@@ -1,14 +1,13 @@
+
 .DS_Store
 .vscode/
 .pio/
 build/
 *.elf
 *.bin
+
 firmware/esp32-cam/src/secrets.h
 firmware/esp32-cam/src/secrets.cpp
-data/raw/*/*
-!data/raw/*/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
+
 __pycache__/
 .ipynb_checkpoints/
