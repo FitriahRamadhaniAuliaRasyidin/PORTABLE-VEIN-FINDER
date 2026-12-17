@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portable Vein Finder</title>
+<style>body{font-family:Arial,sans-serif;background:#f4f5f7;color:#1b2c45;margin:0;padding:2rem;text-align:center}.panel{max-width:900px;margin:auto;padding:1.5rem;background:white;border-radius:1rem}img{width:100%;background:#111;min-height:200px;object-fit:contain}</style></head>
+<body><main class="panel"><h1>Portable Vein Finder</h1><p>ESP32-CAM live stream preview</p><img id="feed" alt="camera stream"><p id="info">Atur IP perangkat bila tidak menggunakan 192.168.4.1.</p></main>
+<script>const host=location.hostname||'192.168.4.1';document.getElementById('feed').src=`http://${host}:81/stream`;</script></body></html>

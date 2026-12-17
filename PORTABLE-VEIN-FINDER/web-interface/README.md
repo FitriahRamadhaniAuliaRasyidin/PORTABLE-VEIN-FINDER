@@ -1,0 +1,1 @@
+Halaman HTML ini adalah salinan demonstrasi antarmuka kamera. Firmware mengirimkan halaman ringkas yang disematkan dalam `src/main.cpp`; sinkronkan kedua file bila tampilan web diubah. Perangkat mengalirkan MJPEG pada port 81 melalui jaringan AP lokal.

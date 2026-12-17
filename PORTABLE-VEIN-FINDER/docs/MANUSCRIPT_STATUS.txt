@@ -1,0 +1,3 @@
+DRAFT FOR TEAM REVIEW - NOT READY FOR SUBMISSION
+
+The manuscript is based on the uploaded UTS and Progress Report PDFs and public literature. It uses only result values documented in the Progress Report. Several technical details are missing and are listed in PRE_SUBMISSION_CHECKLIST.md. Resolve those items, verify every value against raw logs and the original Colab notebook, and obtain supervisor approval before submission.

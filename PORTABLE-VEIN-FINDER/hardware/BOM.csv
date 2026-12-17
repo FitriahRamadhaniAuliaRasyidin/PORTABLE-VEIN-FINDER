@@ -1,0 +1,8 @@
+item,quantity,specification,role,verification_status
+Li-ion 18650 cell,2,18650 rechargeable cell; connected in parallel,Portable power,Exact capacity/brand not stated in report
+TP4056,1,Li-ion charger module,Charging,Module variant/protection circuit to verify
+Slide switch,1,ON/OFF,Power control,Confirmed in progress report
+MT3608,1,Step-up converter; target output 5 V,Power conversion,Loaded output recorded at 4.50 V average
+Infrared LED,15,5 mm package,Illumination,Exact wavelength/model not stated in report
+Current-limiting resistor,15,120 ohm,LED current limiting,Confirmed in UTS plan
+ESP32-CAM,1,OV2640 camera module,Image acquisition and Wi-Fi,Exact board variant/pinout to verify

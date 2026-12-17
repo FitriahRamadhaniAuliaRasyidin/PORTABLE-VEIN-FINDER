@@ -1,0 +1,4 @@
+observation_distance_cm,trial_1,trial_2,trial_3,trial_4,trial_5,mean_visible_red_glow_count,total_leds,percent
+5,14,14,14,13,14,13.8,15,92.0
+10,14,14,13,14,14,13.8,15,92.0
+15,13,13,12,13,13,12.8,15,85.3333
