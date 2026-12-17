@@ -1,74 +1,138 @@
-# Portable Vein Finder
+# PORTABLE VEIN FINDER
 
-Proyek pengembangan prototipe **Portable Vein Finder berbasis ESP32-CAM dan pencahayaan infrared** untuk akuisisi citra area tangan, streaming melalui Wi-Fi lokal, dan peningkatan kontras citra menggunakan CLAHE. Repositori ini disusun dari UTS dan Progress Report Perancangan Sistem Biomedis II Kelas RB.
+**Portable Vein Finder berbasis ESP32-CAM dengan Pencahayaan Infrared dan Peningkatan Kontras CLAHE**
 
-> **Status:** prototipe dan evaluasi teknis awal. Repositori ini bukan perangkat medis tervalidasi dan tidak boleh digunakan sebagai satu-satunya dasar keputusan klinis atau tindakan venipuncture.
+## 1. Project Overview
 
-## Fitur yang terdokumentasi
+Portable Vein Finder merupakan proyek pengembangan perangkat portabel untuk membantu visualisasi pembuluh darah melalui pemanfaatan pencahayaan infrared (IR) dan pengolahan citra digital.
 
-- Sumber daya portabel: 2 baterai Li-ion 18650 paralel, TP4056, saklar geser, dan MT3608 dengan target keluaran 5 V.
-- Pencahayaan: 15 LED infrared 5 mm dengan 15 resistor pembatas 120 Ω.
-- Akuisisi citra: ESP32-CAM dengan sensor OV2640.
-- Konektivitas: access point Wi-Fi lokal dan antarmuka browser.
-- Pengolahan citra: CLAHE menggunakan Google Colab / Python OpenCV.
+Sistem ini mengintegrasikan susunan LED infrared 5 mm sebagai sumber pencahayaan, ESP32-CAM sebagai modul akuisisi citra, serta metode Contrast Limited Adaptive Histogram Equalization (CLAHE) untuk meningkatkan kontras citra.
 
-## Struktur repositori
+Proyek ini dikembangkan sebagai bagian dari kegiatan perancangan dan evaluasi prototipe Portable Vein Finder.
+
+## 2. Project Objectives
+
+Tujuan pengembangan proyek ini meliputi:
+
+- Merancang perangkat Portable Vein Finder dengan bentuk portabel.
+- Mengimplementasikan LED infrared sebagai sumber pencahayaan.
+- Mengintegrasikan ESP32-CAM untuk akuisisi dan transmisi citra.
+- Menerapkan metode CLAHE untuk peningkatan kontras citra.
+- Mengevaluasi kinerja awal perangkat berdasarkan aspek kelistrikan, pencahayaan, pengolahan citra, konektivitas, dan daya baterai.
+
+## 3. System Architecture
+
+Sistem Portable Vein Finder terdiri atas tiga bagian utama:
+
+**A. Hardware**
+- ESP32-CAM
+- LED infrared 5 mm (15 unit)
+- Rangkaian resistor pembatas arus
+- Catu daya dan baterai
+- Rangkaian pendukung perangkat
+
+**B. Image Processing**
+- Akuisisi citra menggunakan ESP32-CAM.
+- Pengolahan citra menggunakan metode CLAHE.
+- Evaluasi perubahan kontras citra sebelum dan sesudah pemrosesan.
+
+**C. Connectivity**
+- Komunikasi melalui Wi-Fi.
+- Transmisi citra melalui antarmuka web.
+- Pemantauan hasil akuisisi citra melalui browser.
+
+## 4. Hardware Specifications
+
+| Komponen | Spesifikasi |
+|---|---|
+| Mikrokontroler | ESP32-CAM |
+| Sumber pencahayaan | 15 LED infrared 5 mm |
+| Pembatas arus | Resistor |
+| Pengolahan citra | CLAHE |
+| Komunikasi | Wi-Fi |
+| Sumber daya | Baterai |
+
+## 5. Repository Structure
 
 ```text
 PORTABLE-VEIN-FINDER/
-├── README.md
-├── hardware/                 # BOM dan catatan perakitan
-├── firmware/esp32-cam/       # firmware streaming ESP32-CAM
-├── web-interface/            # antarmuka web demonstrasi
-├── analysis/                 # skrip analisis RAW vs CLAHE
-├── data/raw/                 # tempat citra mentah (tidak disertakan)
-├── data/processed/           # keluaran CLAHE (tidak disertakan)
-├── test-protocols/           # prosedur uji
-├── results/                  # ringkasan data yang tercantum di laporan
-└── docs/                     # arsitektur, batasan, naskah, checklist submit
+│
+├── hardware/
+│   ├── BOM.csv
+│   └── POWER_ARCHITECTURE.md
+│
+├── firmware/
+│   └── esp32-cam/
+│       ├── platformio.ini
+│       └── src/
+│
+├── web-interface/
+│   └── index.html
+│
+├── analysis/
+│   ├── clahe_analysis.py
+│   └── requirements.txt
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── test-protocols/
+│
+├── results/
+│
+└── docs/
+    ├── JTSiskom_Manuscript_Draft.docx
+    ├── references.bib
+    └── SYSTEM_OVERVIEW.md
 ```
 
-## Mulai menggunakan repositori
+## 6. Testing and Evaluation
 
-1. Baca `hardware/BOM.csv` dan `hardware/POWER_ARCHITECTURE.md`.
-2. Cocokkan model board ESP32-CAM dan pin kamera sebelum mengunggah firmware. File `camera_pins.h` yang tersedia menggunakan **contoh pin AI Thinker ESP32-CAM**; jangan gunakan sebelum model fisik board diverifikasi.
-3. Buka `firmware/esp32-cam` dengan PlatformIO atau salin kode ke Arduino IDE dengan ESP32 Arduino core dan library `esp32-camera`.
-4. Ubah kredensial access point melalui `secrets.h` lokal (file ini diabaikan Git).
-5. Setelah firmware berjalan, hubungkan laptop/ponsel ke AP perangkat dan buka alamat IP yang tercetak di Serial Monitor (umumnya `192.168.4.1`).
-6. Simpan citra mentah ke `data/raw/<jarak>/` dan jalankan skrip analisis CLAHE sesuai `analysis/README.md`.
+Pengujian prototipe meliputi:
 
-## Hasil ringkas dari Progress Report
+1. Pengujian fungsi LED infrared 5 mm.
+2. Pengujian dan evaluasi catu daya.
+3. Pengamatan hasil akuisisi citra.
+4. Evaluasi peningkatan kontras menggunakan CLAHE.
+5. Pengujian komunikasi dan waktu respons Wi-Fi.
+6. Pengujian durasi penggunaan baterai.
 
-| Parameter | Hasil yang tercatat |
-|---|---|
-| Keluaran catu daya | 5,35 V tanpa beban; 4,50 V saat beban aktif |
-| Pengamatan LED visual | 13,8; 13,8; 12,8 titik LED dengan indikasi merah samar pada catatan jarak 5, 10, 15 cm |
-| Indeks kontras global RAW → CLAHE | Naik pada kelompok 5, 10, dan 15 cm; Δ rerata 6,20; 12,85; 9,69 |
-| Delay tampilan | 1,96 s (1 m); 2,44 s (2 m); 4,40 s (3 m) |
-| Ketahanan baterai | Rerata 5 jam dari dua ulangan |
+Hasil pengujian didokumentasikan pada direktori `results/`.
 
-File CSV lengkap berada di folder `results/`. Data angka disalin dari Progress Report; jangan menambahkan data baru tanpa mencatat sumber dan prosedurnya.
+## 7. Image Processing
 
-## Catatan teknis penting
+Metode Contrast Limited Adaptive Histogram Equalization (CLAHE) digunakan untuk meningkatkan kontras citra melalui pemerataan histogram secara adaptif pada area lokal.
 
-- Cahaya merah samar pada kemasan LED IR hanya merupakan indikasi visual awal; bukan pengukuran intensitas radiasi infrared. Gunakan detektor IR atau kamera yang respons spektralnya telah diverifikasi untuk validasi emisi NIR.
-- Modul OV2640 pada ESP32-CAM belum otomatis dapat disebut kamera sensitif IR. Verifikasi tipe modul dan status IR-cut filter terlebih dahulu.
-- Firmware tidak mengendalikan 15 LED melalui GPIO karena pemetaan pin/rangkaian kendali LED tidak dijelaskan di dokumen sumber. LED dianggap sebagai rangkaian pencahayaan terpisah yang diberi daya dari sistem.
-- Pinout AI Thinker yang dicantumkan hanya template awal. Sesuaikan dengan board fisik.
-- Jangan commit password Wi-Fi, token, citra orang yang dapat dikenali, atau data personal.
-- Lihat `docs/PRE_SUBMISSION_CHECKLIST.md` untuk informasi yang harus dilengkapi sebelum artikel dikirim.
+Tahapan pengolahan meliputi:
+- Input citra.
+- Penerapan CLAHE.
+- Perbandingan citra sebelum dan sesudah pemrosesan.
+- Evaluasi perubahan karakteristik kontras.
 
-## Membuat repositori GitHub
+## 8. Development Status
 
-Buat repositori baru bernama `PORTABLE-VEIN-FINDER` (disarankan **Private** sampai status HKI dan izin publikasi disepakati dengan pembimbing). Setelah mengekstrak ZIP, jalankan:
+**Current Status: Prototype Development and Evaluation**
 
-```bash
-git init
-git add .
-git commit -m "Initial portable vein finder project repository"
-git branch -M main
-git remote add origin https://github.com/USERNAME/PORTABLE-VEIN-FINDER.git
-git push -u origin main
-```
+Proyek telah mencapai tahap perancangan prototipe, integrasi komponen, implementasi awal sistem akuisisi citra, serta evaluasi awal terhadap beberapa parameter kinerja.
 
-Ganti `USERNAME` dengan nama akun GitHub kalian. Jangan membuat lisensi publik sebelum tim dan pembimbing menyetujui status HKI.
+Pengembangan selanjutnya difokuskan pada penyempurnaan perangkat keras, firmware, pengolahan citra, dan evaluasi sistem.
+
+## 9. Contributors
+
+**Development Team – Portable Vein Finder**
+
+- Izzatul Jannah
+- Fitriah Ramadhani Aulia Rasyidin
+- Riya Dwi Sioni
+
+## 10. Disclaimer
+
+Portable Vein Finder merupakan prototipe penelitian dan pengembangan. Perangkat ini belum ditujukan sebagai alat diagnosis medis atau pengganti pemeriksaan klinis.
+
+---
+
+**Project:** Portable Vein Finder  
+**Platform:** ESP32-CAM  
+**Image Processing:** CLAHE  
+**Communication:** Wi-Fi
