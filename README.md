@@ -185,55 +185,66 @@ Repositori proyek disusun untuk mengelompokkan dokumentasi perangkat keras, firm
 ```text
 PORTABLE-VEIN-FINDER/
 │
-├── README.md
-│
-├── hardware/
-│   ├── BOM.csv
-│   └── POWER_ARCHITECTURE.md
-│
-├── firmware/
-│   └── esp32-cam/
-│       ├── README.md
-│       ├── platformio.ini
-│       ├── secrets.example.h
-│       └── src/
-│           ├── main.cpp
-│           └── camera_pins.h
-│
-├── web-interface/
-│   ├── README.md
-│   └── index.html
-│
 ├── analysis/
+│   ├── Analisis_RAW_CLAHE_VeinFinder_BATCH_ZIP_HasilPSB2 (1).ipynb
 │   ├── README.md
 │   ├── clahe_analysis.py
 │   └── requirements.txt
 │
 ├── data/
-│   ├── raw/
-│   │   ├── 5cm/
-│   │   ├── 10cm/
-│   │   └── 15cm/
-│   └── processed/
+│   ├── processed/
+│   │   ├── jarak_5cm/
+│   │   ├── jarak_10cm/
+│   │   ├── jarak_15cm/
+│   │   └── .gitkeep
+│   │
+│   └── raw/
+│       ├── jarak_5cm/
+│       ├── jarak_10cm/
+│       └── jarak_15cm/
+│
+├── docs/
+│   ├── BM 100 PSB finAL (1).docx
+│   ├── BM 200 2026 Final.. (1).pdf
+│   ├── BM 300 2026 final.. (1).pdf
+│   ├── Draft Paten Proses fix.docx
+│   ├── MANUSCRIPT_STATUS.txt
+│   ├── Manuskrip_Portable_Vein_Finder_Medika_Teknika.docx
+│   ├── PRE_SUBMISSION_CHECKLIST.md
+│   ├── Proposal Riset PSB I Portable Vein Finder final.pdf
+│   ├── SYSTEM_OVERVIEW.md
+│   └── references.bib
+│
+├── firmware/
+│   └── esp32-cam/
+│       ├── src/
+│       ├── README.md
+│       ├── platformio.ini
+│       └── secrets.example.h
+│
+├── hardware/
+│   ├── BOM.csv
+│   ├── Bagian dalam perangkat.jpeg
+│   ├── POWER_ARCHITECTURE.md
+│   └── prototipe_vein_finder.jpeg
+│
+├── results/
+│   ├── README.md
+│   ├── battery_runtime.csv
+│   ├── clahe_summary.csv
+│   ├── led_visual_observation.csv
+│   ├── power_supply.csv
+│   └── wifi_delay.csv
 │
 ├── test-protocols/
 │   └── README.md
 │
-├── results/
+├── web-interface/
 │   ├── README.md
-│   ├── power_supply.csv
-│   ├── led_visual_observation.csv
-│   ├── clahe_summary.csv
-│   ├── wifi_delay.csv
-│   └── battery_runtime.csv
+│   └── index.html
 │
-└── docs/
-    ├── SYSTEM_OVERVIEW.md
-    ├── JTSISKOM_FORMAT.md
-    ├── JTSiskom_Manuscript_Draft.docx
-    ├── PRE_SUBMISSION_CHECKLIST.md
-    ├── MANUSCRIPT_STATUS.txt
-    └── references.bib
+├── .gitignore
+└── README.md
 ```
 
 **Keterangan direktori:**
